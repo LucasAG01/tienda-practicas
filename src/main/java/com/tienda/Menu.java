@@ -45,8 +45,9 @@ public class Menu {
             System.out.println("10. Eliminar cliente");
             System.out.println("11. Modificar Campo");
             System.out.println("12. Añadir producto al carrito");
-            System.out.println("13. Modificar Campo");
-            System.out.println("14. Modificar Campo");
+            System.out.println("13. Mostrar carrito y total");
+            System.out.println("14. Consultar mis pedidos");
+            System.out.println("15. Pagar carrito");
             System.out.println("0. Salir");
             System.out.println("===========================================");
             System.out.print("Seleccione una opción: ");
@@ -108,16 +109,30 @@ public class Menu {
                         if(clienteActualId == null){
                             System.out.println("Debes loguearte primero");
                         }else {
-
+                            opcionAgregarAlCarrito();
                         }
                         break;
                     case 13:
-
+                        if (clienteActualId == null) {
+                            System.out.println("Debes iniciar sesión primero");
+                        } else {
+                            carritoDAO.mostrarCarrito(clienteActualId);
+                        }
                         break;
-                    case 14:
 
+                    case 14:
+                        if (clienteActualId == null) {
+                            System.out.println("Debes iniciar sesión primero");
+                        } else {
+                            carritoDAO.mostrarPedidos(clienteActualId);
+                        }
                         break;
                     case 15:
+                        if (clienteActualId == null) {
+                            System.out.println("Debes iniciar sesión primero");
+                        } else {
+                            carritoDAO.pagarCarrito(clienteActualId);
+                        }
 
                         break;
                     case 16:
